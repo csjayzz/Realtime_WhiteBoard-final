@@ -1,5 +1,9 @@
 // connect to socket server
-const socket = io.connect("https://drawease.onrender.com");
+// Use window.location.origin for dynamic URL, fallback to production URL
+const socketUrl = window.location.hostname === 'localhost' 
+  ? 'http://localhost:3000' 
+  : 'https://drawease.onrender.com';
+const socket = io.connect(socketUrl);
 // *********************************Basic Setup
 const board = document.querySelector(".board");
 board.height = window.innerHeight;
@@ -39,4 +43,19 @@ hamburger.addEventListener("click", function () {
 
   socket.emit("hamburger");
 });
+
+// ******************Clear Canvas****************************
+const clearTool = document.querySelector(".clear-tool");
+clearTool.addEventListener("click", function () {
+  if (confirm("Are you sure you want to clear the canvas?")) {
+    handleClearCanvas();
+    socket.emit("clear");
+  }
+});
+
+function handleClearCanvas() {
+  ctx.clearRect(0, 0, board.width, board.height);
+  undoStack = [];
+  redoStack = [];
+}
 

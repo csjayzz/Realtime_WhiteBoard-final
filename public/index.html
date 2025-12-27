@@ -65,6 +65,9 @@
                 <div class="tool">
                     <img src="./NewIcons/Redo.svg" alt="" class="tool-img redo">
                 </div>
+                <div class="tool">
+                    <img src="./assets/Clear.svg" alt="" class="tool-img clear-tool" title="Clear Canvas">
+                </div>
             </div>
             <div class="theme-toggle">
   <button id="themeToggle" title="Toggle Dark Mode">🌙</button>
@@ -75,13 +78,13 @@
         <canvas class="board">
         </canvas>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.3.0/socket.io.js" crossorigin></script>
+    <script src="https://cdn.socket.io/4.7.0/socket.io.min.js" crossorigin="anonymous"></script>
     <script src="./js/utilities/common.js"></script>
     <script src="./js/tool.js"></script>
     <script src="./js/sticky.js"></script>
     <script src="./js/image.js"></script>
     <script src="./js/draw.js"></script>
-    <script src="./js/reciever.js"></script>
+    <script src="./js/receiver.js"></script>
 
 <script>
   const toggleBtn = document.getElementById("themeToggle");
